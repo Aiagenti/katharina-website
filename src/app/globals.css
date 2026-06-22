@@ -5,15 +5,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Brand tokens — Katharina Plodek */
-  --color-forest:  #0B3D2E;
-  --color-moss:    #1A5C43;
-  --color-sage:    #2D7A58;
-  --color-mint:    #3FBF9A;
-  --color-gold:    #C9A84C;
-  --color-gold-lt: #E2C47A;
-  --color-cream:   #F7F2EA;
-  --color-ink:     #1C1612;
+  --color-forest:   #0B3D2E;
+  --color-moss:     #1A5C43;
+  --color-sage:     #2D7A58;
+  --color-mint:     #3FBF9A;
+  --color-gold:     #C9A84C;
+  --color-gold-lt:  #E2C47A;
+  --color-cream:    #F7F2EA;
+  --color-cream-lt: #FBFAF7;
+  --color-ink:      #1C1612;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -29,46 +29,38 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-secondary:  var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --font-sans: var(--font-dm-sans);
+  --font-sans:    var(--font-dm-sans);
   --font-heading: var(--font-cormorant);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
 :root {
-  --background: #0B3D2E;
-  --foreground: #F7F2EA;
-  --card: #1A5C43;
-  --card-foreground: #F7F2EA;
+  --background: #FBFAF7;
+  --foreground: #1C1612;
+  --card: #FFFFFF;
+  --card-foreground: #1C1612;
   --primary: #C9A84C;
-  --primary-foreground: #0B3D2E;
-  --secondary: #2D7A58;
-  --secondary-foreground: #F7F2EA;
-  --muted: #1A5C43;
-  --muted-foreground: #E2C47A;
-  --accent: #3FBF9A;
-  --accent-foreground: #0B3D2E;
-  --border: rgba(201,168,76,0.2);
-  --input: rgba(201,168,76,0.15);
+  --primary-foreground: #FBFAF7;
+  --secondary: #0B3D2E;
+  --secondary-foreground: #FBFAF7;
+  --muted: #F0EBE1;
+  --muted-foreground: #5a5248;
+  --accent: #2D7A58;
+  --accent-foreground: #FBFAF7;
+  --border: rgba(11,61,46,0.12);
+  --input: rgba(11,61,46,0.08);
   --ring: #C9A84C;
   --radius: 0.75rem;
-}
-
-@layer components {
-  .nav-cta {
-    border: 1px solid rgba(201, 168, 76, 0.4);
-    color: #C9A84C;
-  }
-  .nav-cta:hover {
-    background: rgba(201, 168, 76, 0.1);
-  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
@@ -82,8 +74,68 @@
     font-weight: 400;
     line-height: 1.15;
   }
-  ::selection { background: #C9A84C; color: #0B3D2E; }
+  ::selection { background: #C9A84C; color: #FBFAF7; }
   ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #0B3D2E; }
+  ::-webkit-scrollbar-track { background: #F0EBE1; }
   ::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+}
+
+@layer components {
+  /* Nav CTA */
+  .nav-cta {
+    border: 1px solid rgba(11, 61, 46, 0.25);
+    color: #0B3D2E;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    background: rgba(11, 61, 46, 0.06);
+    box-shadow: 0 2px 12px rgba(11,61,46,0.08);
+  }
+
+  /* Contact form inputs */
+  .contact-input {
+    width: 100%;
+    padding: 0.875rem 1.125rem;
+    border-radius: 0.625rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(247,242,234,0.15);
+    color: #F7F2EA;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .contact-input::placeholder {
+    color: rgba(247,242,234,0.3);
+  }
+  .contact-input:focus {
+    border-color: #C9A84C;
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+  .contact-input:hover:not(:focus) {
+    border-color: rgba(247,242,234,0.28);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* Benefits strip items */
+  .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: #3d3630;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
